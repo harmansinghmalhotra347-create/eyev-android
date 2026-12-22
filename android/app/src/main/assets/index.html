@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="eyev — watch, discover and share videos">
+  <link rel="icon" href="eyev-logo.webp" type="image/webp">
+  <title>eyev — watch, discover, create</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><img class="brand-logo" src="eyev-logo.webp" alt="eyev logo"><span>eyev</span></a>
+    <form id="search-form" class="search"><input id="search-input" placeholder="Search videos" aria-label="Search videos"><button>Search</button></form>
+    <button class="primary" id="add-open">＋ Add video</button>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <button data-page="home" class="nav active">⌂ <span>Home</span></button>
+      <button data-page="subscriptions" class="nav">▣ <span>Subscriptions</span></button>
+      <hr>
+      <button data-page="history" class="nav">◷ <span>History</span></button>
+      <button data-page="liked" class="nav">♡ <span>Liked videos</span></button>
+      <button data-page="saved" class="nav">▣ <span>Watch later</span></button>
+      <p class="side-note">Your eyev library</p>
+    </aside>
+    <main id="app"><div class="loading">Loading eyev…</div></main>
+  </div>
+  <dialog id="add-dialog">
+    <form id="add-form" method="dialog" class="dialog-card">
+      <div class="dialog-head"><div><h2>Add a video</h2><p>Paste a direct video link to publish it locally.</p></div><button type="button" class="icon-btn" id="add-close">✕</button></div>
+      <label>Video URL<input id="video-url" type="url" placeholder="https://example.com/clip.mp4" required></label>
+      <label>Title<input id="video-title" placeholder="Give it a title" required></label>
+      <label>Description<textarea id="video-description" rows="3" placeholder="What's this video about?"></textarea></label>
+      <div class="two-col">
+        <label>Category<select id="video-category"><option>Tech</option><option>Music</option><option>Gaming</option><option>Education</option><option>Entertainment</option><option>Sports</option><option>News</option><option>Other</option></select></label>
+        <label>Channel<input id="video-channel" value="Your Channel"></label>
+      </div>
+      <label>Thumbnail URL (optional)<input id="video-thumb" type="url" placeholder="https://example.com/poster.jpg"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="add-cancel">Cancel</button><button class="primary" type="submit">Publish</button></div>
+      <p class="hint">Note: video links must allow playback in a browser (MP4/WebM works best).</p>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
